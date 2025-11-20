@@ -1,262 +1,282 @@
-# AI-Powered Patient Education System
+# AI Agents with LangChain and LangGraph
 
-An interactive AI-powered health education system that helps users learn about medical topics through personalized summaries, comprehension quizzes, and reliable medical information retrieval.
+A collection of production-ready AI agent implementations demonstrating multi-agent orchestration, RAG pipelines, tool usage, and intelligent decision-making using LangChain and LangGraph frameworks.
 
-## 🎯 Purpose
+> **Educational Projects**: These projects were developed as part of the Udacity Agentic AI Engineer Nanodegree program, showcasing practical applications of agentic AI systems.
 
-This system is designed to provide accessible, patient-friendly health education by:
-- Searching for reliable medical information from trusted sources
-- Creating easy-to-understand summaries of complex medical topics
-- Testing comprehension through interactive quizzes
-- Providing detailed feedback and educational reinforcement
-- Maintaining privacy by clearing session data between topics
+## 🎯 Projects Overview
 
-## ✨ Features
+This repository contains three comprehensive AI agent projects, each solving real-world problems with different architectures and capabilities:
 
-- **Intelligent Health Topic Search**: Uses Tavily search to find reliable medical information from trusted sources like Mayo Clinic, WebMD, Healthline, NIH, CDC, WHO, and MedlinePlus
-- **Patient-Friendly Summaries**: Converts complex medical information into clear, accessible language
-- **Interactive Comprehension Quizzes**: Tests understanding with multiple-choice questions
-- **Detailed Feedback**: Provides explanations and citations for quiz answers
-- **Privacy-Focused**: Clears session data between topics for user privacy
-- **Multi-Session Support**: Allows users to learn about multiple health topics in one session
+### 1. 🤖 Autonomous Knowledge Agent (UDA-Hub)
 
-## 🏗️ Architecture
+**Multi-agent customer support automation system with intelligent ticket routing and action execution**
 
-The system is built using:
-- **LangChain**: For AI model integration and workflow management
-- **LangGraph**: For creating complex, stateful conversational workflows
-- **OpenAI GPT**: For generating summaries and quiz questions
-- **Tavily Search**: For retrieving reliable medical information
-- **Python**: Core programming language
+A sophisticated customer support platform that uses a supervisor pattern to orchestrate specialized agents for handling support tickets. The system automatically classifies, routes, and resolves customer inquiries while maintaining conversation memory.
 
-## 📋 Prerequisites
+**Key Features:**
+- 🎯 Intelligent ticket classification and routing with confidence scoring
+- 📚 RAG-powered knowledge base with FAISS vector search (14+ articles)
+- 🛠️ Action execution via FastMCP tools (subscription management, user operations)
+- 🧠 Multi-level memory (session + long-term learning from past tickets)
+- ⚡ Automatic escalation logic for complex cases
+- 📊 Comprehensive logging and observability (JSONL logs for decisions, tools, routing)
 
-Before installing and running this system, you'll need:
+**Tech Stack:**
+- LangGraph (multi-agent orchestration)
+- FAISS (vector similarity search)
+- FastMCP (Model Context Protocol for standardized tools)
+- OpenAI GPT-4o/GPT-4o-mini
+- SQLite (dual databases: CultPass + UDA-Hub)
+- pytest (comprehensive test suite)
 
-1. **Python 3.8+** installed on your system
-2. **Jupyter Notebook** or **JupyterLab** for running the interactive notebook
-3. **API Keys** for the following services:
-   - OpenAI API key (for GPT model access)
-   - Tavily API key (for web search functionality)
+**Use Cases:** Customer support automation, ticket routing, knowledge base Q&A, account management
 
-## 🚀 Installation
+📂 **[View Project →](./Autonomous%20Knowledge%20Agent/)**
 
-### 1. Clone or Download the Project
+---
 
+### 2. ⚡ Energy Advisor (EcoHome)
+
+**AI-powered energy optimization agent helping customers reduce electricity costs and environmental impact**
+
+An intelligent energy management system for smart homes with solar panels, EVs, and smart thermostats. Provides personalized recommendations on when to run devices to minimize costs and carbon footprint based on weather forecasts, dynamic pricing, and historical usage patterns.
+
+**Key Features:**
+- 🌤️ Weather integration with solar generation predictions
+- 💰 Dynamic time-of-use electricity pricing optimization
+- 📊 Historical energy usage analysis (2,550+ records)
+- 📚 RAG pipeline with 7 comprehensive energy-saving documents (~300+ embeddings)
+- 🔌 Multi-device optimization (EVs, HVAC, appliances, solar)
+- 💵 Cost savings calculations with ROI analysis
+
+**Tech Stack:**
+- LangChain & LangGraph (agent framework)
+- ChromaDB (vector database)
+- SQLAlchemy (ORM)
+- OpenAI (LLM + embeddings)
+- SQLite (energy usage database)
+
+**Use Cases:** Smart home automation, energy cost optimization, renewable energy management, carbon footprint reduction
+
+📂 **[View Project →](./Energy%20Advisor/)**
+
+---
+
+### 3. 📄 Document Assistant (Report-Building Agent)
+
+**Multi-agent document processing system with Q&A, summarization, and calculation capabilities**
+
+A sophisticated document intelligence system that uses specialized agents to handle different types of document interactions. Automatically classifies user intent and routes requests to the appropriate specialist agent for processing financial and healthcare documents.
+
+**Key Features:**
+- 🎯 Automatic intent classification (Q&A, summarization, calculation)
+- 🔍 Semantic document search and retrieval
+- 📝 Comprehensive document summarization with key point extraction
+- 🧮 Mathematical calculations on document data
+- 💾 Conversation memory with persistent state management
+- 🔗 Source citation and confidence tracking
+
+**Tech Stack:**
+- LangGraph (state machine orchestration)
+- LangChain (tool integration)
+- Vector retrieval systems
+- OpenAI (GPT models)
+- Pydantic (structured output validation)
+
+**Use Cases:** Document Q&A, report summarization, financial calculations, healthcare document processing
+
+📂 **[View Project →](./Report-Building%20Agent/)**
+
+---
+
+## 🛠️ Common Technologies
+
+All projects leverage modern AI agent technologies:
+
+| Technology | Purpose | Projects Using It |
+|------------|---------|-------------------|
+| **LangChain** | Agent framework & tool integration | All projects |
+| **LangGraph** | Multi-agent orchestration & state management | UDA-Hub, Document Assistant |
+| **OpenAI GPT-4** | Large language models | All projects |
+| **OpenAI Embeddings** | Text embeddings for semantic search | UDA-Hub, Energy Advisor |
+| **FAISS** | High-performance vector similarity search | UDA-Hub |
+| **ChromaDB** | Vector database for document retrieval | Energy Advisor |
+| **SQLite** | Relational database storage | UDA-Hub, Energy Advisor |
+| **FastMCP** | Model Context Protocol for standardized tools | UDA-Hub |
+| **pytest** | Testing framework | UDA-Hub |
+| **Pydantic** | Data validation & structured output | All projects |
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Python 3.10 or higher
+- OpenAI API key
+- 2-4GB available disk space (for vector stores and databases)
+
+### Getting Started
+
+1. **Clone the repository:**
 ```bash
 git clone <repository-url>
 cd AI-Agents-with-LangChain-and-LangGraph
 ```
 
-### 2. Install Required Dependencies
+2. **Choose a project:**
+```bash
+# For Autonomous Knowledge Agent
+cd "Autonomous Knowledge Agent"
 
-The system will automatically install the required packages when you run the notebook. The dependencies include:
+# For Energy Advisor
+cd "Energy Advisor"
 
-- `langchain==0.2.16`
-- `langchain_openai==0.1.23`
-- `langgraph==0.2.19`
-- `langchainhub==0.1.21`
-- `tavily-python==0.4.0`
-- `langchain-community==0.2.16`
-- `python-dotenv==1.0.1`
-
-### 3. Set Up Environment Variables
-
-1. Create a `config.env` file in the project root directory
-2. Add your API keys to the file:
-
-```env
-OPENAI_API_KEY="your-openai-api-key-here"
-TAVILY_API_KEY="your-tavily-api-key-here"
+# For Document Assistant
+cd "Report-Building Agent"
 ```
 
-**Important**: Replace the placeholder values with your actual API keys.
+3. **Follow the project-specific setup:**
 
-### 4. Get API Keys
+Each project has its own detailed README with:
+- Installation instructions
+- Database setup procedures
+- Configuration requirements
+- Usage examples
+- Testing guidelines
 
-#### OpenAI API Key
-1. Visit [OpenAI's website](https://platform.openai.com/)
-2. Create an account or sign in
-3. Navigate to the API section
-4. Generate a new API key
-5. Copy the key and add it to your `config.env` file
+4. **Set up environment variables:**
 
-#### Tavily API Key
-1. Visit [Tavily's website](https://tavily.com/)
-2. Create an account
-3. Generate an API key
-4. Copy the key and add it to your `config.env` file
-
-## 🎮 Usage
-
-### Running the System
-
-1. **Start Jupyter Notebook**:
-   ```bash
-   jupyter notebook
-   ```
-
-2. **Open the Notebook**:
-   - Navigate to `AI-Powered Patient Education System.ipynb`
-   - Open the notebook in your browser
-
-3. **Run the Cells**:
-   - Execute all cells in order from top to bottom
-   - The system will automatically install dependencies and set up the workflow
-   - Follow the interactive prompts to start learning about health topics
-
-### Interactive Workflow
-
-The system follows this interactive workflow:
-
-1. **Topic Selection**: Enter any health topic or medical condition you want to learn about
-2. **Information Search**: The system searches for reliable medical information from trusted sources
-3. **Summary Generation**: A patient-friendly summary is created in simple language
-4. **Comprehension Check**: An interactive quiz tests your understanding
-5. **Detailed Feedback**: Receive explanations and educational reinforcement
-6. **Continue or End**: Choose to learn about another topic or end the session
-
-### Example Usage
-
-```
-Welcome to HealthBot! I'm here to help you learn about health topics.
-==================================================
-
-What health topic or medical condition would you like to learn about?: diabetes
-
-==================================================
-Searching for reliable medical information about 'diabetes'...
-==================================================
-
-==================================================
-Creating a patient-friendly summary of the medical information...
-==================================================
-
-==================================================
-Here's what I found about your health topic:
-==================================================
-
-[Patient-friendly summary about diabetes appears here]
-
-Have you finished reading? Type 'ready' when you're ready for a comprehension check: ready
-
-==================================================
-Time for your comprehension check!
-==================================================
-
-Question: What is the main difference between Type 1 and Type 2 diabetes?
-A) Type 1 is more common than Type 2
-B) Type 1 occurs when the body doesn't produce insulin, while Type 2 occurs when the body doesn't use insulin properly
-C) Type 2 is always more severe than Type 1
-D) There is no difference between the two types
-
-Please enter your answer (A, B, C, or D): B
-
-==================================================
-Here's your quiz result:
-==================================================
-
-Grade: Correct
-Explanation: Your answer is correct! Type 1 diabetes occurs when the body's immune system attacks and destroys the insulin-producing cells in the pancreas, so the body doesn't produce insulin. Type 2 diabetes occurs when the body becomes resistant to insulin or doesn't produce enough insulin to maintain normal blood sugar levels.
-
-Would you like to learn about a new health topic? (yes/no): no
-
-==================================================
-Thank you for using HealthBot! Stay healthy and keep learning!
-==================================================
+All projects require an OpenAI API key. Create a `.env` file in the project directory:
+```bash
+OPENAI_API_KEY=your_openai_api_key_here
 ```
 
-## 🔧 Configuration
+Some projects may require additional API keys (see individual READMEs).
 
-### Environment Variables
+## 📁 Repository Structure
 
-The system uses the following environment variables (configured in `config.env`):
+```
+AI-Agents-with-LangChain-and-LangGraph/
+│
+├── Autonomous Knowledge Agent/
+│   ├── agentic/                    # Multi-agent system components
+│   │   ├── agents/                 # Specialized agents (classifier, supervisor, etc.)
+│   │   ├── tools/                  # FastMCP tool servers
+│   │   ├── rag/                    # Vector store implementation
+│   │   ├── memory/                 # Long-term memory system
+│   │   └── design/                 # Architecture documentation
+│   ├── data/                       # Databases and vector stores
+│   ├── tests/                      # Comprehensive test suite
+│   ├── 01_external_db_setup.ipynb  # CultPass database setup
+│   ├── 02_core_db_setup.ipynb      # UDA-Hub database setup
+│   ├── 03_agentic_app.ipynb        # Demo application
+│   └── README.md
+│
+├── Energy Advisor/
+│   ├── models/                     # Database models
+│   ├── data/                       # Energy data & documents
+│   ├── 01_db_setup.ipynb          # Database initialization
+│   ├── 02_rag_setup.ipynb         # RAG pipeline setup
+│   ├── 03_run_and_evaluate.ipynb  # Agent testing
+│   ├── agent.py                    # Main agent implementation
+│   ├── tools.py                    # Agent tools
+│   └── README.md
+│
+└── Report-Building Agent/
+    ├── src/                        # Source code
+    │   ├── agent.py               # LangGraph workflow
+    │   ├── assistant.py           # Main agent
+    │   ├── retrieval.py           # Document retrieval
+    │   ├── tools.py               # Agent tools
+    │   ├── schemas.py             # Pydantic models
+    │   └── prompts.py             # Prompt templates
+    ├── docs/                       # Documentation & diagrams
+    ├── main.py                     # Entry point
+    └── README.md
+```
 
-- `OPENAI_API_KEY`: Your OpenAI API key for GPT model access
-- `TAVILY_API_KEY`: Your Tavily API key for web search functionality
+## 🎓 Learning Outcomes
 
-### Search Configuration
+These projects demonstrate key concepts in agentic AI development:
 
-The system is configured to search trusted medical sources including:
-- Mayo Clinic (mayoclinic.org)
-- WebMD (webmd.com)
-- Healthline (healthline.com)
-- National Institutes of Health (nih.gov)
-- Centers for Disease Control (cdc.gov)
-- World Health Organization (who.int)
-- MedlinePlus (medlineplus.gov)
+### Multi-Agent Orchestration
+- **Supervisor Pattern**: Coordinating specialized agents (UDA-Hub)
+- **Intent-Based Routing**: Classifying and routing requests (Document Assistant)
+- **State Management**: Maintaining conversation context across turns
 
-## 🛠️ Troubleshooting
+### RAG (Retrieval-Augmented Generation)
+- **Vector Databases**: FAISS and ChromaDB implementations
+- **Semantic Search**: Finding relevant information using embeddings
+- **Confidence Scoring**: Evaluating retrieval quality
+- **Knowledge Base Management**: Indexing and updating documents
 
-### Common Issues
+### Tool Usage & Function Calling
+- **FastMCP Integration**: Standardized tool protocol (UDA-Hub)
+- **Custom Tools**: Weather APIs, calculators, database queries
+- **Tool Selection**: Intelligent tool choice based on context
+- **Error Handling**: Graceful failures and fallbacks
 
-1. **API Key Errors**:
-   - Ensure your API keys are correctly set in `config.env`
-   - Verify that your API keys are valid and have sufficient credits
-   - Check that the keys are properly formatted without extra spaces
+### Memory Systems
+- **Short-Term Memory**: Session-based context (LangGraph MemorySaver)
+- **Long-Term Memory**: Learning from past interactions (FAISS)
+- **Conversation Summarization**: Maintaining context efficiently
+- **State Persistence**: Checkpoint-based state management
 
-2. **Installation Issues**:
-   - Make sure you're using Python 3.8 or higher
-   - Try running `pip install --upgrade pip` before installing dependencies
-   - If using a virtual environment, ensure it's activated
+### Evaluation & Testing
+- **Comprehensive Test Suites**: Unit, integration, and end-to-end tests
+- **Quality Metrics**: Accuracy, relevance, completeness, usefulness
+- **Tool Usage Metrics**: Appropriateness, completeness, efficiency
+- **Observability**: Structured logging for debugging and analysis
 
-3. **Search Issues**:
-   - If Tavily search fails, the system will fall back to using general medical knowledge
-   - Check your internet connection
-   - Verify your Tavily API key is valid
+### Production Considerations
+- **Error Handling**: Robust error management and recovery
+- **Logging**: Comprehensive audit trails (JSONL logs)
+- **Performance**: Optimization strategies for latency and throughput
+- **Security**: Input validation and safe execution
 
-4. **Memory Issues**:
-   - The system uses memory checkpoints to maintain conversation state
-   - If you encounter memory issues, restart the kernel and run cells again
+## 🧪 Testing
 
-### Debug Mode
+Each project includes testing capabilities:
 
-The notebook includes a debug cell that tests the Tavily search functionality. Run this cell first if you're experiencing search-related issues.
+- **UDA-Hub**: Comprehensive pytest suite covering database setup, RAG, agents, and workflows
+- **Energy Advisor**: 13 test cases with 7-metric evaluation framework
+- **Document Assistant**: Unit and integration testing for all components
 
-## 🔒 Privacy and Security
+Run tests by navigating to the project directory and following the testing instructions in the project README.
 
-- **Session Privacy**: The system clears all conversation data between topics to maintain user privacy
-- **No Data Storage**: No personal health information is stored permanently
-- **Secure API Usage**: API keys are loaded from environment variables and not hardcoded
+## 📚 Documentation
 
-## 📚 Educational Value
+Each project includes extensive documentation:
 
-This system is designed for:
-- **Patients** seeking to understand their medical conditions
-- **Students** learning about health topics
-- **Healthcare professionals** looking for patient education tools
-- **Anyone** interested in learning about health and medical topics
+- **README files**: Setup instructions and usage guides
+- **Architecture documents**: System design and decision rationale
+- **Implementation guides**: Step-by-step development instructions
+- **API documentation**: Tool and function references
 
 ## 🤝 Contributing
 
-To contribute to this project:
+These projects are educational implementations. If you'd like to extend or improve them:
 
 1. Fork the repository
 2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
+3. Make your changes with tests
+4. Update documentation
 5. Submit a pull request
 
-## 📄 License
+## 📝 License
 
-This project is open source and available under the [MIT License](LICENSE).
+These projects are for educational purposes as part of the Udacity Agentic AI Engineer Nanodegree program.
 
 ## 🙏 Acknowledgments
 
-- **LangChain** team for the powerful AI framework
-- **OpenAI** for providing the GPT models
-- **Tavily** for the reliable search API
-- **Medical information sources** for providing accurate health content
-
-## 📞 Support
-
-If you encounter any issues or have questions:
-
-1. Check the troubleshooting section above
-2. Review the notebook comments for additional guidance
-3. Ensure all dependencies are properly installed
-4. Verify your API keys are valid and have sufficient credits
+- **Udacity**: Project specifications, starter code, and educational framework
+- **LangChain/LangGraph**: Powerful frameworks for building AI agents
+- **OpenAI**: State-of-the-art language models and embeddings
+- **Open Source Community**: Libraries and tools that make these projects possible
 
 ---
 
-**Note**: This system is for educational purposes only and should not replace professional medical advice. Always consult with healthcare professionals for medical decisions. 
+**Built with ❤️ as part of the Udacity Agentic AI Engineer Nanodegree**
+
+*Last Updated: November 2024*
+
